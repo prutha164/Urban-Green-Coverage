@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Urban Green Coverage: Ahmedabad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--leaf:#2a7d49;--heat:#d9482b;--sun:#f2b632;--card:rgba(255,255,255,.55);--line:rgba(0,0,0,.18);--pave:#8a8378}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;padding-bottom:5.5rem;font:400 1.06rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background-color 1.2s,color 1.2s}
+body{--bg:#d8d0c3;--ink:#231f1a}
+body[data-t="1"]{--bg:#dcd6bd;--ink:#1f2418}
+body[data-t="2"]{--bg:#cfe0c2;--ink:#16261a}
+body[data-t="3"]{--bg:#b3d6ae;--ink:#10261a}
+body[data-t="4"]{--bg:#1e4630;--ink:#eef6ea;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.28);--leaf:#7bdc98;--pave:#9fb3a6}
+@media(prefers-color-scheme:dark){body{--bg:#2b2722;--ink:#eee7da;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.25);--leaf:#6fcf8a;--pave:#9a9387}
+body[data-t="1"]{--bg:#2a2d22;--ink:#eceedd}body[data-t="2"]{--bg:#1f3022;--ink:#e6f1e1}body[data-t="3"]{--bg:#1b3a28;--ink:#e6f3e2}body[data-t="4"]{--bg:#0f2a1c;--ink:#eef6ea}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 1.1rem;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+nav b{font-weight:800;white-space:nowrap}nav div{display:flex;gap:.15rem;overflow-x:auto}
+nav a{color:inherit;text-decoration:none;font-size:.88rem;padding:.3rem .65rem;border-radius:99px;opacity:.6;white-space:nowrap}
+nav a.on{opacity:1;background:var(--card);outline:1px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--leaf);width:0;z-index:40}
+section{padding:6rem 1.4rem 4rem;display:flex;align-items:center;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1.2fr;gap:2.6rem;align-items:center}
+.one{grid-template-columns:1fr}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:1.4rem}}
+h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:.98;margin:.2em 0;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.05;margin:0 0 .5em;font-weight:800;letter-spacing:-.02em}
+h3{margin:0 0 .3em;font-size:1.12rem}p{margin:.6em 0;max-width:60ch}
+.note{opacity:.75;font-size:.9rem}.chap{font-weight:600;opacity:.65;margin-bottom:.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;cursor:pointer}
+button.on,button[aria-selected="true"]{background:var(--leaf);color:#fff;border-color:transparent}
+button:disabled{opacity:.35;cursor:default}
+.cta{display:inline-block;margin-top:1rem;background:var(--ink);color:var(--bg);padding:.8rem 1.3rem;border-radius:99px;text-decoration:none;font-weight:600}
+.tabs,.steps{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}.steps button{font-size:.85rem;padding:.4rem .55rem}
+svg{width:100%;height:auto;display:block;touch-action:none}
+input[type=range]{width:100%;accent-color:var(--leaf);margin:.5rem 0}
+.row{display:flex;justify-content:space-between;gap:1rem;margin:.6rem 0 .25rem;font-size:.95rem}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--leaf);transition:width .4s}
+.meter.hot span{background:var(--heat)}
+.big{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1;letter-spacing:-.03em;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.4rem}.stats .card{padding:.8rem .9rem}.stats small{opacity:.75}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.beat{min-height:70vh;display:grid;place-items:center;padding:4rem 1.4rem;text-align:center}
+.beat p{font-size:clamp(1.9rem,5.4vw,3.8rem);font-weight:800;line-height:1.08;max-width:19ch;margin:0 auto;letter-spacing:-.02em}
+.beat span{opacity:.1;transition:opacity 1s calc(var(--i)*.28s);display:inline-block;margin-right:.28em}.beat.in span{opacity:1}
+#pits{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:.8rem 0}
+#pits button{aspect-ratio:1;border-radius:50%;padding:0;background:var(--line);transition:all .7s}
+#pits button.p{background:var(--leaf)}#pits button.d{background:var(--pave);transform:scale(.55);opacity:.5}
+.cap{font-size:12px;fill:currentColor;font-family:inherit;pointer-events:none}
+.road{stroke:var(--pave);stroke-width:14;stroke-linecap:round}
+.link{stroke:var(--leaf);stroke-width:9;stroke-linecap:round}.gap{stroke:var(--heat);stroke-width:4;stroke-dasharray:6 7;fill:none}
+.flow{stroke:var(--leaf);stroke-width:8;stroke-linecap:round;stroke-dasharray:3 9;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+#bf,#bf2{transition:transform .55s ease-in-out;pointer-events:none}
+.pin,.site{cursor:pointer}.site{transition:fill .7s,r .7s}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.5rem 0;font-size:.95rem}dt{opacity:.7}dd{margin:0;font-weight:600}
+.pg{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;margin-top:1rem}@media(max-width:800px){.pg{grid-template-columns:1fr}}
+#hud{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;padding:.5rem 1.1rem;border-radius:18px;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);width:min(94vw,640px)}
+#hud b{display:block;font-size:clamp(1.15rem,3.6vw,1.7rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}#hud small{font-size:.72rem;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-t="0">
+<div id="bar"></div>
+<nav aria-label="Sections"><b>Urban Green Ahmedabad</b><div>
+<a href="#top" data-k="top">Walk</a><a href="#plant" data-k="plant">Plant</a><a href="#voices" data-k="voices">Voices</a><a href="#insight" data-k="insight">Insight</a><a href="#world" data-k="world">World</a><a href="#solution" data-k="solution">Solution</a><a href="#pilot" data-k="pilot">Pilot</a></div></nav>
+<div id="hud" aria-live="off"><div><b id="hC">13.5%</b><small>green cover</small></div><div><b id="hS">30%</b><small>tree survival</small></div><div><b id="hR">0%</b><small>habitat reachable</small></div><div><b id="hK">0.0°C</b><small>local cooling</small></div></div>
+
+<section id="top" data-t="0"><div class="wrap">
+<div><div class="chap">System Design ’26 · GLS Institute of Design</div>
+<h1>It’s 2 pm. It’s 45°C. Your bus stop is 800 metres away.</h1>
+<p>Ahmedabad is green in patches. It needs to be green as a network. Walk the street with us, then change the numbers along the bottom of the screen yourself.</p>
+<div class="stats">
+<div class="card"><span class="big" data-n="13.5" data-d="1" data-s="%">0</span><small>average green cover (12–15%)</small></div>
+<div class="card"><span class="big" data-n="60" data-s=" km²">0</span><small>of green in the whole city</small></div>
+<div class="card"><span class="big" data-n="30" data-s="%">0</span><small>survival in past planting drives</small></div></div></div>
+<div class="card"><svg id="w1" role="img" aria-label="Street walk"></svg>
+<label for="s1"><b>Drag to walk</b></label><input id="s1" type="range" min="0" max="100" value="0">
+<div class="row"><span>Heat load on your body</span><b id="t1">45°C · sun</b></div><div class="meter hot"><span id="h1"></span></div>
+<p id="v1" class="note">Slide to start walking.</p></div>
+</div></section>
+
+<div class="beat" data-t="0"><p>That wasn’t bad luck. That’s the city.</p></div>
+
+<section id="plant" data-t="1"><div class="wrap">
+<div><div class="chap">The usual answer</div><h2>So we plant trees. Plant ten.</h2>
+<p>Most drives work like this: plant, count, report. Tap each pit to plant a sapling, then let a year pass.</p>
+<span class="big">3 in 10</span><p class="note">Past drives kept only about 30% of trees alive. Vendors were paid per sapling, and after planting nobody owned the care.</p></div>
+<div class="card"><div id="pits"></div>
+<div class="row"><span id="yr">0 of 10 planted</span><button id="go" disabled>Let a year pass</button></div>
+<p id="why" class="note">The vendor is paid per sapling planted. Survival doesn’t change the payout.</p></div>
+</div></section>
+
+<div class="beat" data-t="1"><p>Nobody was paid for the tree to live.</p></div>
+
+<section id="voices" data-t="1"><div class="wrap">
+<div><div class="chap">Field research</div><h2>We asked everyone who touches a tree.</h2>
+<p>Tap each pin to hear what we found at AMC, the riverfront, in contracting, in planning and on the street.</p>
+<div class="row"><span id="hc">Heard 0 of 5</span></div><div class="meter"><span id="hb"></span></div>
+<p id="fin" class="big" style="font-size:1.5rem;display:none">Everyone cares. Nobody owns the handover.</p></div>
+<div class="card"><svg id="vm" viewBox="0 0 600 340" role="img" aria-label="Map of stakeholders"></svg>
+<h3 id="vh">Pick a pin</h3><p id="vd" class="note"></p></div>
+</div></section>
+
+<div class="beat" data-t="2"><p>A tree alone is a dead end. A network is a habitat.</p></div>
+
+<section id="insight" data-t="2"><div class="wrap">
+<div><div class="chap">The insight</div><h2>Same green. Different life.</h2>
+<p>Eight patches, scattered like Ahmedabad’s. Drag them together to form corridors, then release a butterfly and see how far it gets.</p>
+<button id="rel">Release a butterfly</button> <button id="rs">Scatter again</button>
+<div class="row"><span>Patches it can reach</span><b id="im">0 of 8</b></div><div class="meter"><span id="ib"></span></div>
+<p id="ix" class="note"></p></div>
+<div class="card"><svg id="im2" viewBox="0 0 600 340" role="img" aria-label="Draggable green patches"></svg></div>
+</div></section>
+
+<section id="world" data-t="3"><div class="wrap">
+<div><div class="chap">We checked the world</div><h2>Connection beats counting.</h2>
+<p>Four places, one lesson. Pick one.</p><div class="tabs" id="wt"></div></div>
+<div class="card"><span class="big" id="wb">0</span><h3 id="wh" style="margin-top:.6rem"></h3><p id="wd"></p><p id="wl" style="font-weight:600"></p></div>
+</div></section>
+
+<div class="beat" data-t="3"><p>What if every green site had a name, an owner and a history?</p></div>
+
+<section id="solution" data-t="3"><div class="wrap">
+<div><div class="chap">The solution · UGIS</div><h2>Switch on the Urban Green Intelligence System.</h2>
+<p>Today, green sites are unnamed and unowned. Press the switch, explore the map through different lenses, and tap any site to open its Green Site Passport.</p>
+<button id="sw" style="font-weight:800">Switch on UGIS</button>
+<div class="tabs" id="lay"></div>
+<dl id="pass"><dt>Site</dt><dd>Unregistered</dd></dl></div>
+<div class="card"><svg id="um" viewBox="0 0 600 360" role="img" aria-label="Map of green sites"></svg>
+<p id="leg" class="note">Every site is a question mark: who owns it, how healthy is it, how urgent is it?</p>
+<div class="steps" id="st"></div><p id="sd" class="note"></p></div>
+</div></section>
+
+<div class="beat" data-t="4"><p>We tested it where roads cut the green apart.</p></div>
+
+<section id="pilot" data-t="4"><div class="wrap one">
+<div><div class="chap">Pilot · Vastrapur–Thaltej, 4.8 km²</div><h2>Bridge the gaps. Watch the city change.</h2>
+<p>Drive-In Road, the S.G. Highway ramp and the highway crossing broke the zone apart. Build each link and watch the bar at the bottom respond.</p></div>
+<div class="pg"><div class="card"><svg id="pm" viewBox="0 0 600 360" role="img" aria-label="Pilot zone map"></svg>
+<label for="s2"><b>Links built:</b> <span id="ln">0</span> of 9</label><input id="s2" type="range" min="0" max="9" value="0">
+<button id="rel2">Release a butterfly</button> <span id="bx" class="note"></span></div>
+<div class="card"><div class="row"><span>Ecological continuity</span><b id="p1">0%</b></div><div class="meter"><span id="q1"></span></div>
+<div class="row"><span>Canopy (path to 26% by 2028)</span><b id="p2">18.4%</b></div><div class="meter"><span id="q2"></span></div>
+<div class="row"><span>Local cooling</span><b id="p3">0°C</b></div><div class="meter"><span id="q3"></span></div>
+<div class="row"><span>Tree survival: past 30%, pilot 92.4%</span><b id="p4">30%</b></div><div class="meter"><span id="q4"></span></div>
+<p class="note">Prototype figures, illustrative until verified by field data.</p></div></div>
+</div></section>
+
+<div class="beat" data-t="4"><p>Now walk the same street again.</p></div>
+
+<section id="end" data-t="4"><div class="wrap">
+<div><h2>Same sun. Same 45°C. Different city.</h2><p>Connected canopy along everyday routes means shade where people actually walk.</p>
+<p class="note">Map it. Prioritise it. Connect it. Maintain it. Learn from it.</p><a class="cta" href="#top">Walk it from the start</a></div>
+<div class="card"><svg id="w2" role="img" aria-label="Shaded street walk"></svg>
+<label for="s3"><b>Drag to walk</b></label><input id="s3" type="range" min="0" max="100" value="0">
+<div class="row"><span>Heat load on your body</span><b id="t3">45°C · sun</b></div><div class="meter hot"><span id="h3"></span></div>
+<p id="v3" class="note">Slide to walk.</p></div>
+</div></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg",R=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el=(p,t,a,h)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;p.appendChild(e);return e};
+// HUD: one shared scoreboard that every interaction feeds
+const H={c:13.5,s:30,r:0,k:0};
+function hud(o){Object.assign(H,o);$("#hC").textContent=H.c.toFixed(1)+"%";$("#hS").textContent=Math.round(H.s)+"%";$("#hR").textContent=Math.round(H.r)+"%";$("#hK").textContent=(H.k>0?"−":"")+H.k.toFixed(1)+"°C"}
+// counters
+function count(e){const t=+e.dataset.n,d=+e.dataset.d||0,s=e.dataset.s||"";let st=null;const f=ts=>{st=st||ts;const k=R?1:Math.min((ts-st)/1400,1);e.textContent=(t*(1-Math.pow(1-k,3))).toFixed(d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+$$("[data-n]").forEach(count);
+// street walk
+function walk(id,sl,ids,shade,done,live){const svg=$(id);svg.setAttribute("viewBox","0 0 600 170");
+svg.innerHTML=`<circle cx="540" cy="30" r="22" fill="var(--sun)"><animate attributeName="r" values="22;26;22" dur="3s" repeatCount="indefinite"/></circle>`;
+[[20,70,60],[110,50,90],[230,80,50],[300,40,100],[420,70,60],[500,60,80]].forEach(([x,y,w])=>el(svg,"rect",{x,y,width:w,height:140-y,fill:"var(--line)",rx:4}));
+el(svg,"line",{x1:10,y1:140,x2:590,y2:140,class:"road"});
+shade.forEach(([a,b])=>{const x=30+a*5.4,w=(b-a)*5.4;el(svg,"rect",{x,y:128,width:w,height:24,rx:12,fill:"var(--leaf)",opacity:.35});
+for(let c=x+14;c<x+w-6;c+=32){el(svg,"rect",{x:c-2,y:92,width:4,height:44,fill:"var(--pave)"});el(svg,"circle",{cx:c,cy:84,r:20,fill:"var(--leaf)"})}});
+const f=el(svg,"g",{});f.innerHTML='<circle cy="108" r="8" fill="var(--ink)"/><rect x="-4" y="116" width="8" height="22" rx="3" fill="var(--ink)"/>';
+const inSh=p=>shade.some(([a,b])=>p>=a&&p<=b),sunTo=p=>{let s=p;shade.forEach(([a,b])=>{s-=Math.max(0,Math.min(p,b)-a)});return s},total=100-shade.reduce((s,[a,b])=>s+b-a,0);
+const upd=()=>{const p=+$(sl).value;f.setAttribute("transform",`translate(${30+p*5.4},0)`);$(ids[0]).textContent=inSh(p)?"42.5°C · shade":"45°C · sun";$(ids[1]).style.width=sunTo(p)/total*100+"%";
+$(ids[2]).textContent=p<4?"Slide to walk.":p<100?(inSh(p)?"A few steps of relief. Notice how good that feels.":"Direct sun. The pavement radiates it back."):done(total)};
+$(sl).oninput=upd;upd()}
+walk("#w1","#s1",["#t1","#h1","#v1"],[[20,26],[64,70]],s=>`You were in direct sun for ${s}% of the walk. Only 12% had shade, about Ahmedabad’s green cover.`);
+walk("#w2","#s3",["#t3","#h3","#v3"],[[0,28],[34,72],[78,100]],s=>`Direct sun for only ${s}% of the walk. Shaded corridors are about 2–3°C cooler.`);
+// plant
+const pits=$("#pits");let planted=0;
+for(let i=0;i<10;i++){const b=document.createElement("button");b.setAttribute("aria-label","Plant sapling "+(i+1));b.onclick=()=>{if(b.classList.contains("p"))return;b.classList.add("p");planted++;$("#yr").textContent=planted+" of 10 planted";$("#go").disabled=planted<10};pits.appendChild(b)}
+$("#go").onclick=()=>{const bs=$$("#pits button"),keep=new Set([...bs.keys()].sort(()=>Math.random()-.5).slice(0,3)),msg=["Month 1: no one is assigned to water.","Month 6: the vendor was paid on day one and has moved on.","Year 1: soil is compacted and the saplings are unmonitored."];
+$("#go").disabled=true;msg.forEach((m,i)=>setTimeout(()=>{$("#why").textContent=m;bs.forEach((b,j)=>{if(!keep.has(j)&&Math.random()<(i+1)/3+.2)b.className="d"})},R?0:i*1500));
+setTimeout(()=>{bs.forEach((b,j)=>b.className=keep.has(j)?"p":"d");$("#yr").textContent="3 of 10 alive. That’s the 30% we found.";$("#why").textContent="The drive reported 10 planted. The city got 3 trees.";$("#go").textContent="Plant again";$("#go").disabled=false;$("#go").onclick=()=>location.reload()},R?0:4800)};
+// voices
+const V=[["AMC Parks & Gardens",120,230,"Budgets rarely cover long-term care. Survival is low, ground reports don’t always match the trees, and approvals across departments slow work."],
+["Sabarmati Riverfront",300,150,"Manages riverfront parks and public spaces, and flags that biodiversity areas need protection and monitoring."],
+["Contractors and vendors",430,260,"Paid per sapling planted. Speed matters, survival doesn’t change the payout, so care stops at planting."],
+["Urban planners",210,70,"Want three-year survival targets and ecology in the first blueprint, but lack reliable, current site data."],
+["Residents and commuters",500,90,"Bystanders. They expect government to manage greenery and have no easy way to adopt or report a tree."]];
+const vm=$("#vm");el(vm,"rect",{width:600,height:340,rx:14,fill:"var(--pave)",opacity:.2});
+el(vm,"path",{d:"M300 0 C340 80 250 120 310 190 S330 300 300 340",fill:"none",stroke:"var(--leaf)","stroke-width":16,opacity:.4,"stroke-linecap":"round"});
+el(vm,"text",{x:318,y:30,class:"cap",opacity:.7},"Sabarmati");
+const heard=new Set();
+V.forEach((v,i)=>{const g=el(vm,"g",{class:"pin",tabindex:0,role:"button","aria-label":v[0]});el(g,"circle",{cx:v[1],cy:v[2],r:16,fill:"var(--heat)"});el(g,"text",{x:v[1],y:v[2]+34,"text-anchor":"middle",class:"cap"},v[0]);
+const open=()=>{$("#vh").textContent=v[0];$("#vd").textContent=v[3];g.firstChild.setAttribute("fill","var(--leaf)");heard.add(i);$("#hc").textContent=`Heard ${heard.size} of 5`;$("#hb").style.width=heard.size*20+"%";if(heard.size==5)$("#fin").style.display="block"};
+g.onclick=open;g.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();open()}}});
+// butterfly
+function fly(b,pts,adj,start,cb){const seen=new Set([start]),path=[start],dfs=u=>{(adj[u]||[]).forEach(v=>{if(!seen.has(v)){seen.add(v);path.push(v);dfs(v);path.push(u)}})};dfs(start);
+let i=0;const step=()=>{b.style.transform=`translate(${pts[path[i]][0]}px,${pts[path[i]][1]}px)`;if(++i<path.length)setTimeout(step,R?0:520);else cb(seen.size)};step()}
+const bfl=(svg,id)=>el(svg,"text",{id,"font-size":26,x:-10,y:8,style:"transform:translate(-50px,-50px)"},"🦋");
+// insight: draggable patches
+const im=$("#im2"),HOME=[[75,85],[225,85],[375,85],[525,85],[75,255],[225,255],[375,255],[525,255]];let Q=HOME.map(p=>[...p]);const ln=[];
+for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)ln.push([a,b,el(im,"line",{class:"flow",opacity:0})]);
+const cs=Q.map((p,i)=>{const c=el(im,"circle",{r:i%3?30:38,fill:"var(--leaf)",style:"cursor:grab",tabindex:0});c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);c.dr=1};
+c.onpointerup=()=>c.dr=0;c.onpointermove=e=>{if(!c.dr)return;const r=im.getBoundingClientRect(),k=600/r.width;Q[i]=[Math.max(30,Math.min(570,(e.clientX-r.left)*k)),Math.max(30,Math.min(310,(e.clientY-r.top)*k))];draw()};
+c.onkeydown=e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(d){e.preventDefault();Q[i]=[Math.max(30,Math.min(570,Q[i][0]+d[0])),Math.max(30,Math.min(310,Q[i][1]+d[1]))];draw()}};return c});
+const bf=bfl(im,"bf"),adjI=()=>{const a=Q.map(()=>[]);ln.forEach(([x,y])=>{if(Math.hypot(Q[x][0]-Q[y][0],Q[x][1]-Q[y][1])<130){a[x].push(y);a[y].push(x)}});return a};
+function draw(){let n=0;ln.forEach(([a,b,l])=>{const on=Math.hypot(Q[a][0]-Q[b][0],Q[a][1]-Q[b][1])<130;n+=on;l.setAttribute("opacity",on?1:0);l.setAttribute("x1",Q[a][0]);l.setAttribute("y1",Q[a][1]);l.setAttribute("x2",Q[b][0]);l.setAttribute("y2",Q[b][1])});
+cs.forEach((c,i)=>{c.setAttribute("cx",Q[i][0]);c.setAttribute("cy",Q[i][1])});$("#ix").textContent=`Corridors built: ${n}. The green area never changes, only the connections.`}
+draw();
+$("#rs").onclick=()=>{Q=HOME.map(p=>[...p]);draw();$("#im").textContent="0 of 8";$("#ib").style.width=0;bf.style.transform="translate(-50px,-50px)";hud({r:0})};
+$("#rel").onclick=()=>fly(bf,Q,adjI(),0,n=>{$("#im").textContent=n+" of 8";$("#ib").style.width=n/8*100+"%";hud({r:n/8*100});$("#ix").textContent=n==1?"It had nowhere to go. That’s Ahmedabad’s green today.":n==8?"Same green, now a living network. Food, shade and shelter, all reachable.":`It reached ${n} of 8. Every new corridor opens more habitat.`});
+// world
+const W=[["Singapore","City in Nature",380,0," km","Over 380 km of park connectors and 57 Nature Ways link parks. Every household is planned to be within a 10-minute walk of a park by 2030.","Lesson: targets, mapping and connectivity work together."],
+["Medellín","Green Corridors",2,0,"°C","30 corridors linked roads, streams and parks, with city-reported cooling of up to 2°C in places.","Lesson: corridors cool, but hillside neighbourhoods were still left out."],
+["New York","MillionTreesNYC",0.3,1,"% a year","One million trees were planted, yet canopy rose only about 0.3% a year, and survival was better near existing canopy.","Lesson: planting counts are not canopy, and context matters."],
+["Aravallis","Gurugram–Faridabad",null,0,"Severed","Roads and construction cut the green belt, severing ecological corridors.","Lesson: measure patch size and connectivity, not only total area."]];
+W.forEach((w,i)=>{const b=document.createElement("button");b.textContent=w[0];b.setAttribute("role","tab");b.onclick=()=>{$$("#wt button").forEach(x=>x.setAttribute("aria-selected",x===b));const e=$("#wb");$("#wh").textContent=w[0]+": "+w[1];$("#wd").textContent=w[5];$("#wl").textContent=w[6];
+if(w[2]===null)e.textContent=w[4];else{e.dataset.n=w[2];e.dataset.d=w[3];e.dataset.s=w[4];count(e)}};$("#wt").appendChild(b);if(!i)b.click()});
+// UGIS map
+const um=$("#um");el(um,"rect",{width:600,height:360,rx:14,fill:"var(--pave)",opacity:.18});
+el(um,"path",{d:"M310 0 C350 90 260 130 320 200 S340 320 310 360",fill:"none",stroke:"var(--leaf)","stroke-width":18,opacity:.35});
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const OW=[["AMC","#3b82c4"],["NGO partner","#b86ad8"],["Housing society","#e0a82e"],["Contractor","#d9482b"]];
+const SI=Array.from({length:28},(_,i)=>({x:40+rnd()*520,y:30+rnd()*300,n:rnd(),h:rnd(),o:Math.floor(rnd()*4),id:"GS-AMD-"+String(40+i).padStart(4,"0")}));
+let on=0,lay="need",sel=null;const mix=t=>`hsl(${Math.round(130-t*130)} 60% 42%)`;
+const gs=SI.map(s=>{const g=el(um,"g",{});const c=el(g,"circle",{cx:s.x,cy:s.y,r:9,fill:"var(--pave)",class:"site",tabindex:0,role:"button","aria-label":s.id});const q=el(g,"text",{x:s.x,y:s.y+4,"text-anchor":"middle",class:"cap",fill:"#fff"},"?");const o=()=>{sel=s;paint();pas()};c.onclick=o;c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();o()}};return{c,q,s}});
+function paint(){gs.forEach(({c,q,s})=>{c.setAttribute("r",on?(s===sel?16:7+s.n*10):9);q.style.display=on?"none":"";c.setAttribute("fill",!on?"var(--pave)":lay=="need"?mix(s.n):lay=="own"?OW[s.o][1]:mix(1-s.h))});
+$("#leg").textContent=!on?"Every site is a question mark: who owns it, how healthy is it, how urgent is it?":lay=="need"?"Green need: larger and redder means more heat, less green, more people at risk.":lay=="own"?"Ownership: "+OW.map(o=>o[0]).join(", ")+". Every site has a named owner.":"Tree health: green is thriving, red needs care now."}
+function pas(){const s=sel;$("#pass").innerHTML=on&&s?`<dt>Site ID</dt><dd>${s.id}</dd><dt>Owner</dt><dd>${OW[s.o][0]}</dd><dt>Need score</dt><dd>${Math.round(s.n*100)} / 100</dd><dt>Tree health</dt><dd>${Math.round(s.h*100)}%</dd><dt>Next action</dt><dd>${s.h<.4?"Inspect and water this week":s.n>.6?"Prioritise for new planting":"Routine monitoring"}</dd>`:on?"<dt>Site</dt><dd>Tap a site to open its passport</dd>":"<dt>Site</dt><dd>Unregistered</dd>"}
+[["need","Green need"],["own","Ownership"],["health","Tree health"]].forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{lay=k;$$("#lay button").forEach(x=>x.classList.remove("on"));b.classList.add("on");paint()};if(k=="need")b.classList.add("on");$("#lay").appendChild(b)});
+$("#sw").onclick=()=>{on=!on;$("#sw").textContent=on?"Switch off":"Switch on UGIS";paint();pas()};
+const ST=[["Identify","Map green assets and possible sites."],["Verify","Check boundaries, ownership and condition."],["Register","Give each site a stable ID and Passport."],["Prioritise","Score need and feasibility, kept visible."],["Coordinate","A Central Green Coordination Cell aligns departments."],["Execute","Build, inspect, correct and accept the work."],["Monitor","Track health and feed lessons back."]];
+ST.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{$$("#st button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#sd").textContent=`${i+1}. ${s[1]}`};$("#st").appendChild(b);if(!i)b.click()});
+// pilot
+const N=[[90,110,"Vastrapur Lake"],[260,90,"Bodakdev Park"],[480,80,"Thaltej garden"],[140,280,"Goyal belt"],[470,285,"Thaltej ridge"],[330,285,"Shilaj canal"],[300,190,"S.G. Highway spine"]],L=[[0,1],[1,2],[0,3],[1,3],[1,6],[6,5],[5,4],[2,4],[3,5]];
+const pm=$("#pm");el(pm,"rect",{width:600,height:360,rx:14,fill:"var(--pave)",opacity:.18});
+const tint=el(pm,"rect",{width:600,height:360,rx:14,fill:"var(--heat)",opacity:.3,"pointer-events":"none"});
+el(pm,"line",{x1:180,y1:10,x2:180,y2:350,class:"road"});el(pm,"line",{x1:10,y1:195,x2:590,y2:195,class:"road"});
+el(pm,"text",{x:190,y:24,class:"cap"},"Drive-In Road");el(pm,"text",{x:430,y:214,class:"cap"},"S.G. Highway");
+const lg=el(pm,"g",{});N.forEach(([x,y,t])=>{el(pm,"circle",{cx:x,cy:y,r:24,fill:"var(--leaf)"});el(pm,"text",{x,y:y+42,"text-anchor":"middle",class:"cap"},t)});
+const bf2=bfl(pm,"bf2");
+function pilot(){const n=+$("#s2").value,k=n/9,c=Math.round(k*100),can=18.4+7.6*k,sv=30+62.4*k,ck=1.8*k;$("#ln").textContent=n;lg.innerHTML="";
+L.forEach(([a,b],i)=>el(lg,"line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:i<n?"link":"gap"}));tint.setAttribute("opacity",.3*(1-k));
+$("#p1").textContent=c+"%";$("#q1").style.width=c+"%";$("#p2").textContent=can.toFixed(1)+"%";$("#q2").style.width=can/26*100+"%";$("#p3").textContent="−"+ck.toFixed(1)+"°C";$("#q3").style.width=k*100+"%";
+$("#p4").textContent=sv.toFixed(1)+"%";$("#q4").style.width=sv+"%";$("#bx").textContent="";hud({c:can,s:sv,r:c,k:ck})}
+$("#s2").oninput=pilot;pilot();hud({c:13.5,s:30,r:0,k:0});
+$("#rel2").onclick=()=>{const n=+$("#s2").value,a=N.map(()=>[]);L.slice(0,n).forEach(([x,y])=>{a[x].push(y);a[y].push(x)});fly(bf2,N,a,0,c=>$("#bx").textContent=c==1?"Stuck at the lake. Roads block every way out.":`Reached ${c} of 7 green sites.`)};
+// scroll behaviour
+$$(".beat p").forEach(p=>{p.innerHTML=p.textContent.split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join("")});
+const K={top:"top",plant:"plant",voices:"voices",insight:"insight",world:"world",solution:"solution",pilot:"pilot",end:"pilot"};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;document.body.dataset.t=e.target.dataset.t;e.target.classList.add("in");const k=K[e.target.id];if(k)$$("nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k))}),{threshold:.45});
+$$("section,.beat").forEach(s=>io.observe(s));
+addEventListener("scroll",()=>{$("#bar").style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
+</script>
+</body>
+</html>
